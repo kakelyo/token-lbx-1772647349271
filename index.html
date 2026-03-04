@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">LBX - The Eco-Mining Revolution</title>
+    <meta name="description" data-i18n="metaDescription" content="LBX: Turning coal pits into crypto gold. The satirical eco-friendly token that's serious about profits.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --primary-color: #00ff00; /* Neon Green */
+            --secondary-color: #00ffff; /* Electric Blue */
+            --accent-color: #8a2be2; /* Blue Violet */
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --card-bg: #1a1a1a;
+            --border-color: #333;
+            --glow-filter: drop-shadow(0 0 5px var(--primary-color)) drop-shadow(0 0 10px var(--primary-color));
+            --glow-text-filter: drop-shadow(0 0 2px var(--primary-color));
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 0, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: rgba(10, 10, 10, 0.8);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            color: var(--primary-color);
+            text-decoration: none;
+            filter: var(--glow-text-filter);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            filter: var(--glow-text-filter);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-switcher {
+            position: relative;
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        .lang-button {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .lang-button:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            filter: var(--glow-text-filter);
+        }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            background-color: var(--card-bg);
+            min-width: 120px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 1;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            right: 0;
+            top: 100%;
+            margin-top: 5px;
+        }
+
+        .lang-dropdown button {
+            color: var(--text-color);
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .lang-dropdown button:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+        }
+
+        .lang-dropdown.show {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: all 0.3s ease;
+            filter: var(--glow-filter);
+        }
+
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--heading-color);
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            filter: var(--glow-text-filter);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+            filter: var(--glow-filter);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #1a001a 100%);
+            position: relative;
+            padding-top: 100px; /* Account for fixed header */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px var(--primary-color);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .hero-logo img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            filter: brightness(1.2);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+            font-family: var(--font-mono);
+            filter: var(--glow-text-filter);
+        }
+
+        .hero .brief {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            filter: var(--glow-filter);
+        }
+
+        .btn:hover {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 25px var(--primary-color), 0 0 50px var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+            max-width: 700px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 0 20px var(--secondary-color);
+            filter: brightness(0.8) contrast(1.2);
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .token-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .token-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0%, var(--primary-color) 5%, transparent 10%, transparent 90%, var(--primary-color) 95%, transparent 100%);
+            animation: rotateBorder 4s linear infinite;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .token-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .token-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            filter: var(--glow-text-filter);
+            position: relative;
+            z-index: 1;
+        }
+
+        .token-card p {
+            font-size: 1.1em;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .token-card .value {
+            font-family: var(--font-mono);
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-top: 10px;
+            display: block;
+            filter: var(--glow-text-filter);
+        }
+
+        .contract-address {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-top: 50px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contract-address p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .contract-address .address-value {
+            font-family: var(--font-mono);
+            font-size: 1.2em;
+            color: var(--primary-color);
+            word-break: break-all;
+            background-color: #000;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px dashed var(--primary-color);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            filter: var(--glow-text-filter);
+        }
+
+        .contract-address .address-value:hover {
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .roadmap-grid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color), var(--accent-color));
+            transform: translateX(-50%);
+            filter: var(--glow-filter);
+            z-index: 0;
+        }
+
+        .roadmap-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1;
+        }
+
+        .roadmap-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        .roadmap-item:nth-child(odd) {
+            flex-direction: row;
+            margin-right: 50%;
+            text-align: right;
+            justify-content: flex-end;
+        }
+
+        .roadmap-item:nth-child(even) {
+            flex-direction: row-reverse;
+            margin-left: 50%;
+            text-align: left;
+            justify-content: flex-start;
+        }
+
+        .roadmap-item-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .roadmap-item-content h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            text-align: inherit;
+            filter: var(--glow-text-filter);
+        }
+
+        .roadmap-item-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .roadmap-item-content ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .roadmap-item-content ul li::before {
+            content: '•';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            filter: var(--glow-text-filter);
+        }
+
+        .roadmap-item-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-color);
+            font-weight: 700;
+            font-size: 1.2em;
+            flex-shrink: 0;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            filter: var(--glow-filter);
+            z-index: 2;
+        }
+
+        .roadmap-item:nth-child(odd) .roadmap-item-icon {
+            margin-left: -25px; /* Half of icon width to center on line */
+        }
+
+        .roadmap-item:nth-child(even) .roadmap-item-icon {
+            margin-right: -25px; /* Half of icon width to center on line */
+        }
+
+        .community-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .community-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .community-link:hover {
+            transform: translateY(-10px);
+            color: var(--primary-color);
+        }
+
+        .community-link svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--secondary-color);
+            margin-bottom: 15px;
+            transition: fill 0.3s ease;
+            filter: var(--glow-filter);
+        }
+
+        .community-link:hover svg {
+            fill: var(--primary-color);
+            filter: drop-shadow(0 0 8px var(--primary-color)) drop-shadow(0 0 15px var(--primary-color));
+        }
+
+        .community-link span {
+            font-size: 1.2em;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            filter: var(--glow-text-filter);
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--primary-color); }
+            100% { box-shadow: 0 0 30px var(--primary-color); }
+        }
+
+        @keyframes rotateBorder {
+            from { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) translateY(-50%) rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 2.2em; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background-color: rgba(10, 10, 10, 0.95); border-top: 1px solid var(--border-color); padding: 20px 0; }
+            .nav-links.active { display: flex; }
+            .nav-links a { padding: 10px 20px; text-align: center; width: 100%; }
+            .hamburger { display: flex; }
+            .language-switcher { margin-left: 0; }
+            .lang-dropdown { right: auto; left: 0; }
+
+            .roadmap-grid::before { left: 20px; transform: translateX(0); }
+            .roadmap-item {
+                flex-direction: column !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+                padding-left: 60px;
+            }
+            .roadmap-item-icon {
+                position: absolute;
+                left: 0;
+                top: 20px;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .roadmap-item-content h3 {
+                text-align: left !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.8em; }
+            .hero p { font-size: 1.2em; }
+            .hero .brief { font-size: 1em; }
+            .btn { padding: 12px 25px; font-size: 1.1em; }
+            .about-content { flex-direction: column; text-align: center; }
+            .about-image { order: -1; margin-bottom: 30px; }
+            .tokenomics-grid { grid-template-columns: 1fr; }
+            .contract-address .address-value { font-size: 1em; }
+            .community-links { flex-direction: column; gap: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+            .hero p { font-size: 1em; }
+            .hero-logo { width: 100px; height: 100px; }
+            .btn { padding: 10px 20px; font-size: 1em; }
+            .nav-links a { font-size: 1em; }
+            .community-link svg { width: 50px; height: 50px; }
+            .community-link span { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">LBX</a>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" data-i18n="navHero">Home</a></li>
+                <li><a href="#about" data-i18n="navAbout">About</a></li>
+                <li><a href="#tokenomics" data-i18n="navTokenomics">Tokenomics</a></li>
+                <li><a href="#roadmap" data-i18n="navRoadmap">Roadmap</a></li>
+                <li><a href="#community" data-i18n="navCommunity">Community</a></li>
+                <li class="language-switcher">
+                    <button class="lang-button" id="langButton" data-i18n="langCurrent">English</button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button data-lang="en">English</button>
+                        <button data-lang="zh-TW">繁體中文</button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <img src="logo.png" alt="LBX Logo">
+                </div>
+                <h1 data-i18n="heroTitle">LBX - The Eco-Mining Revolution</h1>
+                <p data-i18n="heroSubtitle">Turning Coal Pits into Crypto Gold</p>
+                <p class="brief" data-i18n="heroBrief">谁说加密货币只能消耗能源？LBX 是那种你一边自嘲“环保卫士”，一边等着它飞向月球的奇妙存在。当大佬们在争论算力时，我们已经把煤矿坑变成了印钞机。LBX：让每一粒尘土都带上暴富的味道，环保，我们是认真的（虽然赚钱更认真）。</p>
+                <a href="#" class="btn" data-i18n="buyButton">Buy LBX Now</a>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding">
+            <div class="container">
+                <h2 data-i18n="aboutTitle">About LBX</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p data-i18n="aboutP1">In a world obsessed with energy consumption and environmental impact, LBX emerges as the satirical answer to the crypto dilemma. We're not just another token; we're a statement. While others debate hash rates and carbon footprints, we're busy transforming the very symbols of industrial past – coal pits – into the future of wealth generation.</p>
+                        <p data-i18n="aboutP2">LBX is for those who appreciate the irony: claiming to be eco-warriors while secretly eyeing the moon. We believe every speck of dust can carry the scent of immense profit. Environmental consciousness? Absolutely. But let's be honest, making serious money is our true passion. Join the LBX revolution, where green means growth, and profits are always in season.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://via.placeholder.com/400x300/000000/00ff00?text=LBX+Concept" alt="LBX Concept Image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tokenomics" class="section-padding">
+            <div class="container">
+                <h2 data-i18n="tokenomicsTitle">Tokenomics</h2>
+                <div class="tokenomics-grid">
+                    <div class="token-card">
+                        <h3 data-i18n="tokenSupply">Total Supply</h3>
+                        <p class="value">100,000 LBX</p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-i18n="tokenChain">Chain</h3>
+                        <p class="value">BSC (Binance Smart Chain)</p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-i18n="tokenBuyTax">Buy Tax</h3>
+                        <p class="value">1%</p>
+                    </div>
+                    <div class="token-card">
+                        <h3 data-i18n="tokenSellTax">Sell Tax</h3>
+                        <p class="value">2%</p>
+                    </div>
+                </div>
+                <div class="contract-address">
+                    <p data-i18n="contractAddressLabel">Contract Address:</p>
+                    <span class="address-value" id="contractAddress" data-address="0x1234567890abcdef1234567890abcdef12345678">0x1234567890abcdef1234567890abcdef12345678</span>
+                    <p style="font-size:0.8em; margin-top: 10px; color: #aaa;" data-i18n="clickToCopy">(Click to copy)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="section-padding">
+            <div class="container">
+                <h2 data-i18n="roadmapTitle">Roadmap</h2>
+                <div class="roadmap-grid">
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-icon">Q1</div>
+                        <div class="roadmap-item-content">
+                            <h3 data-i18n="roadmapPhase1Title">Phase 1: Genesis & Launch</h3>
+                            <ul>
+                                <li data-i18n="roadmapPhase1Item1">Concept Development & Whitepaper V1</li>
+                                <li data-i18n="roadmapPhase1Item2">Smart Contract Deployment (BSC)</li>
+                                <li data-i18n="roadmapPhase1Item3">Website Launch & Social Media Presence</li>
+                                <li data-i18n="roadmapPhase1Item4">Initial Marketing & Community Building</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-icon">Q2</div>
+                        <div class="roadmap-item-content">
+                            <h3 data-i18n="roadmapPhase2Title">Phase 2: Expansion & Partnerships</h3>
+                            <ul>
+                                <li data-i18n="roadmapPhase2Item1">Aggressive Marketing Campaigns</li>
+                                <li data-i18n="roadmapPhase2Item2">CoinGecko & CoinMarketCap Listings</li>
+                                <li data-i18n="roadmapPhase2Item3">Strategic Partnerships & Influencer Outreach</li>
+                                <li data-i18n="roadmapPhase2Item4">Community Engagement Events & AMAs</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-icon">Q3</div>
+                        <div class="roadmap-item-content">
+                            <h3 data-i18n="roadmapPhase3Title">Phase 3: Ecosystem Development</h3>
+                            <ul>
+                                <li data-i18n="roadmapPhase3Item1">Staking Platform Launch</li>
+                                <li data-i18n="roadmapPhase3Item2">NFT Collection Integration (Eco-themed)</li>
+                                <li data-i18n="roadmapPhase3Item3">CEX Listing Applications</li>
+                                <li data-i18n="roadmapPhase3Item4">Community Governance Implementation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-icon">Q4</div>
+                        <div class="roadmap-item-content">
+                            <h3 data-i18n="roadmapPhase4Title">Phase 4: Global Impact & Innovation</h3>
+                            <ul>
+                                <li data-i18n="roadmapPhase4Item1">Major CEX Listings</li>
+                                <li data-i18n="roadmapPhase4Item2">Cross-chain Bridge Exploration</li>
+                                <li data-i18n="roadmapPhase4Item3">Real-world "Eco-Mining" Initiatives (Satirical & Serious)</li>
+                                <li data-i18n="roadmapPhase4Item4">Further Ecosystem Expansion & Utility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="community" class="section-padding">
+            <div class="container">
+                <h2 data-i18n="communityTitle">Join Our Community</h2>
+                <div class="community-links">
+                    <a href="https://t.me/LBXLBX" target="_blank" rel="noopener noreferrer" class="community-link">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm8.41 8.52l-2.54 11.95c-.18.81-.64 1.01-1.31.64l-3.86-2.85-1.85 1.78c-.2.2-.37.37-.71.37l.25-3.96 7.11-6.43c.31-.28-.07-.43-.48-.15l-8.77 5.46-3.81-1.18c-.79-.25-.8-.79.16-1.14l16.1-6.22c.65-.26 1.2.16.97.98z" fill="currentColor"/>
+                        </svg>
+                        <span data-i18n="communityTelegram">Telegram</span>
+                    </a>
+                    <a href="https://twitter.com/LBXLBX" target="_blank" rel="noopener noreferrer" class="community-link">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26L21.61 21.75H18.93L12.98 14.07L7.47 21.75H3.88L10.942 13.3L2.462 2.25H5.27L10.413 9.05L18.244 2.25ZM17.29 19.45L19.94 21.75H17.29L10.07 15.6L4.31 2.25H7.21L12.98 10.35L17.29 19.45Z" fill="currentColor"/>
+                        </svg>
+                        <span data-i18n="communityTwitter">Twitter / X</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p data-i18n="footerCopyright">&copy; 2023 LBX. All rights reserved. Satire intended, profits serious.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close nav menu when a link is clicked (for mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Language switcher functionality
+        const langButton = document.getElementById('langButton');
+        const langDropdown = document.getElementById('langDropdown');
+        const langButtons = langDropdown.querySelectorAll('button');
+
+        const translations = {
+            en: {
+                pageTitle: "LBX - The Eco-Mining Revolution",
+                metaDescription: "LBX: Turning coal pits into crypto gold. The satirical eco-friendly token that's serious about profits.",
+                navHero: "Home",
+                navAbout: "About",
+                navTokenomics: "Tokenomics",
+                navRoadmap: "Roadmap",
+                navCommunity: "Community",
+                langCurrent: "English",
+                heroTitle: "LBX - The Eco-Mining Revolution",
+                heroSubtitle: "Turning Coal Pits into Crypto Gold",
+                heroBrief: "Who said cryptocurrency can only consume energy? LBX is that peculiar existence where you self-deprecatingly call yourself an 'eco-warrior' while waiting for it to fly to the moon. While the big players argue about hash power, we've already turned coal pits into money printing machines. LBX: Making every speck of dust taste like immense wealth. Eco-friendly, we're serious (but even more serious about making money).",
+                buyButton: "Buy LBX Now",
+                aboutTitle: "About LBX",
+                aboutP1: "In a world obsessed with energy consumption and environmental impact, LBX emerges as the satirical answer to the crypto dilemma. We're not just another token; we're a statement. While others debate hash rates and carbon footprints, we're busy transforming the very symbols of industrial past – coal pits – into the future of wealth generation.",
+                aboutP2: "LBX is for those who appreciate the irony: claiming to be eco-warriors while secretly eyeing the moon. We believe every speck of dust can carry the scent of immense profit. Environmental consciousness? Absolutely. But let's be honest, making serious money is our true passion. Join the LBX revolution, where green means growth, and profits are always in season.",
+                tokenomicsTitle: "Tokenomics",
+                tokenSupply: "Total Supply",
+                tokenChain: "Chain",
+                tokenBuyTax: "Buy Tax",
+                tokenSellTax: "Sell Tax",
+                contractAddressLabel: "Contract Address:",
+                clickToCopy: "(Click to copy)",
+                roadmapTitle: "Roadmap",
+                roadmapPhase1Title: "Phase 1: Genesis & Launch",
+                roadmapPhase1Item1: "Concept Development & Whitepaper V1",
+                roadmapPhase1Item2: "Smart Contract Deployment (BSC)",
+                roadmapPhase1Item3: "Website Launch & Social Media Presence",
+                roadmapPhase1Item4: "Initial Marketing & Community Building",
+                roadmapPhase2Title: "Phase 2: Expansion & Partnerships",
+                roadmapPhase2Item1: "Aggressive Marketing Campaigns",
+                roadmapPhase2Item2: "CoinGecko & CoinMarketCap Listings",
+                roadmapPhase2Item3: "Strategic Partnerships & Influencer Outreach",
+                roadmapPhase2Item4: "Community Engagement Events & AMAs",
+                roadmapPhase3Title: "Phase 3: Ecosystem Development",
+                roadmapPhase3Item1: "Staking Platform Launch",
+                roadmapPhase3Item2: "NFT Collection Integration (Eco-themed)",
+                roadmapPhase3Item3: "CEX Listing Applications",
+                roadmapPhase3Item4: "Community Governance Implementation",
+                roadmapPhase4Title: "Phase 4: Global Impact & Innovation",
+                roadmapPhase4Item1: "Major CEX Listings",
+                roadmapPhase4Item2: "Cross-chain Bridge Exploration",
+                roadmapPhase4Item3: "Real-world 'Eco-Mining' Initiatives (Satirical & Serious)",
+                roadmapPhase4Item4: "Further Ecosystem Expansion & Utility",
+                communityTitle: "Join Our Community",
+                communityTelegram: "Telegram",
+                communityTwitter: "Twitter / X",
+                footerCopyright: "&copy; 2023 LBX. All rights reserved. Satire intended, profits serious."
+            },
+            'zh-TW': {
+                pageTitle: "LBX - 生態挖礦革命",
+                metaDescription: "LBX：將煤礦坑變成加密黃金。一個諷刺的環保代幣，但對利潤是認真的。",
+                navHero: "首頁",
+                navAbout: "關於",
+                navTokenomics: "代幣經濟",
+                navRoadmap: "路線圖",
+                navCommunity: "社群",
+                langCurrent: "繁體中文",
+                heroTitle: "LBX - 生態挖礦革命",
+                heroSubtitle: "將煤礦坑變成加密黃金",
+                heroBrief: "誰說加密貨幣只能消耗能源？LBX 是那種你一邊自嘲“環保衛士”，一邊等著它飛向月球的奇妙存在。當大佬們在爭論算力時，我們已經把煤礦坑變成了印鈔機。LBX：讓每一粒塵土都帶上暴富的味道，環保，我們是認真的（雖然賺錢更認真）。",
+                buyButton: "立即購買 LBX",
+                aboutTitle: "關於 LBX",
+                aboutP1: "在一個沉迷於能源消耗和環境影響的世界中，LBX 作為加密困境的諷刺性答案而出現。我們不僅僅是另一個代幣；我們是一種聲明。當其他人爭論算力和碳足跡時，我們正忙於將工業過去的象徵——煤礦坑——轉變為財富創造的未來。",
+                aboutP2: "LBX 適用於那些欣賞諷刺的人：聲稱是環保戰士，同時暗中盯著月球。我們相信每一粒塵土都能帶上巨額利潤的味道。環保意識？絕對。但老實說，賺大錢才是我們真正的熱情。加入 LBX 革命，在這裡，綠色意味著增長，利潤永遠是當季的。",
+                tokenomicsTitle: "代幣經濟",
+                tokenSupply: "總供應量",
+                tokenChain: "鏈",
+                tokenBuyTax: "買入稅",
+                tokenSellTax: "賣出稅",
+                contractAddressLabel: "合約地址：",
+                clickToCopy: "(點擊複製)",
+                roadmapTitle: "路線圖",
+                roadmapPhase1Title: "階段 1：創世與啟動",
+                roadmapPhase1Item1: "概念開發與白皮書 V1",
+                roadmapPhase1Item2: "智能合約部署 (BSC)",
+                roadmapPhase1Item3: "網站上線與社群媒體建立",
+                roadmapPhase1Item4: "初期行銷與社群建設",
+                roadmapPhase2Title: "階段 2：擴展與合作",
+                roadmapPhase2Item1: "積極行銷活動",
+                roadmapPhase2Item2: "CoinGecko 與 CoinMarketCap 上市",
+                roadmapPhase2Item3: "戰略合作夥伴與影響者推廣",
+                roadmapPhase2Item4: "社群參與活動與 AMA",
+                roadmapPhase3Title: "階段 3：生態系統發展",
+                roadmapPhase3Item1: "質押平台啟動",
+                roadmapPhase3Item2: "NFT 收藏整合（環保主題）",
+                roadmapPhase3Item3: "中心化交易所上市申請",
+                roadmapPhase3Item4: "社群治理實施",
+                roadmapPhase4Title: "階段 4：全球影響與創新",
+                roadmapPhase4Item1: "主要中心化交易所上市",
+                roadmapPhase4Item2: "跨鏈橋探索",
+                roadmapPhase4Item3: "現實世界“生態挖礦”倡議（諷刺與認真）",
+                roadmapPhase4Item4: "進一步生態系統擴展與實用性",
+                communityTitle: "加入我們的社群",
+                communityTelegram: "電報",
+                communityTwitter: "推特 / X",
+                footerCopyright: "&copy; 2023 LBX. 保留所有權利。諷刺意味，利潤認真。"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'META') {
+                        element.setAttribute('content', translations[lang][key]);
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            langButton.textContent = translations[lang].langCurrent;
+            localStorage.setItem('preferredLanguage', lang);
+            document.documentElement.lang = lang; // Set HTML lang attribute
+        }
+
+        // Initialize language
+        const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+        setLanguage(savedLang);
+
+        langButton.addEventListener('click', () => {
+            langDropdown.classList.toggle('show');
+        });
+
+        langButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const newLang = event.target.getAttribute('data-lang');
+                setLanguage(newLang);
+                langDropdown.classList.remove('show');
+            });
+        });
+
+        // Close dropdown if clicked outside
+        window.addEventListener('click', (event) => {
+            if (!event.target.matches('.lang-button') && !event.target.matches('.lang-dropdown button')) {
+                if (langDropdown.classList.contains('show')) {
+                    langDropdown.classList.remove('show');
+                }
+            }
+        });
+
+        // Contract address copy functionality
+        const contractAddressSpan = document.getElementById('contractAddress');
+        if (contractAddressSpan) {
+            contractAddressSpan.addEventListener('click', () => {
+                const address = contractAddressSpan.getAttribute('data-address');
+                navigator.clipboard.writeText(address).then(() => {
+                    const originalText = contractAddressSpan.textContent;
+                    contractAddressSpan.textContent = 'Copied!';
+                    setTimeout(() => {
+                        contractAddressSpan.textContent = originalText;
+                    }, 1500);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
